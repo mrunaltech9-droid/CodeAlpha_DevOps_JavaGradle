@@ -4,7 +4,7 @@
 # Gradle start up script for POSIX generated for Gradle 8.14.3
 ##############################################################################
 
-APP_HOME=$( cd "${0%/*}" && pwd -P ) || exit
+APP_HOME=$( cd "$(dirname -- "$0")" && pwd -P ) || exit
 CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
 
 if [ -n "$JAVA_HOME" ] ; then

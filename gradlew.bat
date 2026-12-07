@@ -12,7 +12,7 @@ if defined JAVA_HOME (
   set JAVA_EXE=java.exe
 )
 
-set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
+set CLASSPATH=%APP_HOME%gradle\wrapper\gradle-wrapper.jar
 if not exist "%CLASSPATH%" (
   echo gradle\wrapper\gradle-wrapper.jar not found. Run "gradle wrapper --gradle-version 8.14.3" first. 1>&2
   exit /b 1
