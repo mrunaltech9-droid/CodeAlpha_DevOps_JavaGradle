@@ -1,0 +1,69 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.devops.servicepulse'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+application {
+    mainClass = 'com.devops.servicepulse.App'
+}
+
+jar {
+    manifest {
+        attributes(
+            'Implementation-Title': 'ServicePulse Metrics & Config Engine',
+            'Implementation-Version': project.version,
+            'Main-Class': 'com.devops.servicepulse.App'
+        )
+    }
+}
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = false
+    }
+}
+
+tasks.register('printProjectInfo') {
+    group = 'documentation'
+    description = 'Prints project build metadata and Java toolchain details.'
+    doLast {
+        println "Project: ${project.name} (${project.group}:${project.version})"
+        println "Java Toolchain: ${java.toolchain.languageVersion.get()}"
+        println "Main Class: ${application.mainClass.get()}"
+    }
+}
+
+tasks.register('runDemo', JavaExec) {
+    group = 'application'
+    description = 'Runs ServicePulse CLI in --demo mode.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = application.mainClass
+    args '--demo'
+}
+
+tasks.register('verifyAll') {
+    group = 'verification'
+    description = 'Runs clean build, tests, project info, and demo verification.'
+    dependsOn 'check', 'printProjectInfo', 'runDemo'
+}
